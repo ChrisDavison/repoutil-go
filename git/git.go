@@ -2,6 +2,7 @@ package git
 
 import (
 	"bytes"
+	"fmt"
 	"os/exec"
 	"strconv"
 	"strings"
@@ -22,6 +23,14 @@ func run(dir string, args ...string) (string, error) {
 	cmd.Stdout = &out
 	err := cmd.Run()
 	return strings.TrimSpace(out.String()), err
+}
+
+// runCombined captures stdout and stderr together (for user-visible output).
+func runCombined(dir string, args ...string) (string, error) {
+	cmd := exec.Command("git", args...)
+	cmd.Dir = dir
+	out, err := cmd.CombinedOutput()
+	return strings.TrimSpace(string(out)), err
 }
 
 // Branch returns the current branch name, or "HEAD" if detached.
@@ -116,22 +125,24 @@ func StashCount(dir string) int {
 	return len(strings.Split(out, "\n"))
 }
 
-// Fetch runs git fetch --all --tags.
+// Fetch runs git fetch --all --tags; returns an error with stderr detail on failure.
 func Fetch(dir string) error {
-	cmd := exec.Command("git", "fetch", "--all", "--tags")
-	cmd.Dir = dir
-	return cmd.Run()
+	out, err := runCombined(dir, "fetch", "--all", "--tags")
+	if err != nil && out != "" {
+		return fmt.Errorf("%w\n%s", err, out)
+	}
+	return err
 }
 
-// Pull runs git pull --rebase and returns combined output.
+// Pull runs git pull --rebase and returns combined stdout+stderr output.
 func Pull(dir string) string {
-	out, _ := run(dir, "pull", "--rebase")
+	out, _ := runCombined(dir, "pull", "--rebase")
 	return out
 }
 
-// Push runs git push --all --tags and returns combined output.
+// Push runs git push --all --tags and returns combined stdout+stderr output.
 func Push(dir string) string {
-	out, _ := run(dir, "push", "--all", "--tags")
+	out, _ := runCombined(dir, "push", "--all", "--tags")
 	return out
 }
 
