@@ -44,7 +44,9 @@ var branchstatCmd = &cobra.Command{
 				parts = append(parts, output.Colorize(output.Yellow, fmt.Sprintf("?%d", info.Untracked)))
 			}
 			if hasBranches {
-				parts = append(parts, strings.Repeat("❌", len(unmerged))+strings.Repeat("✅", len(merged)))
+				crosses := output.Colorize(output.Red, strings.Repeat("✗", len(unmerged)))
+				ticks := output.Colorize(output.Red, strings.Repeat("✓", len(merged)))
+				parts = append(parts, crosses+ticks)
 			}
 			return fmt.Sprintf("%-30s %s",
 				output.Colorize(output.Purple, display),
