@@ -31,7 +31,7 @@ var statCmd = &cobra.Command{
 				output.Colorize(output.Blue, branch),
 				output.Colorize(output.Yellow, hash),
 			)
-			return header + "\n" + strings.Join(lines, "\n"), nil
+			return header + "\n" + strings.Join(lines, "\n") + "\n", nil
 		})
 		printOutput(results, prefix)
 		return nil

@@ -17,7 +17,19 @@
       "Bash(git ls-tree *)",
       "Bash(grep -E '\\\\.\\(rs|toml\\)$')",
       "Bash(grep -E '\\\\.\\(rs|toml|go\\)$')",
-      "Bash(git -C /home/davison/code/repoutil diff --name-only 4fb2c3b..d617254)"
+      "Bash(git -C /home/davison/code/repoutil diff --name-only 4fb2c3b..d617254)",
+      "Bash(rtk go *)",
+      "Bash(/usr/bin/go test *)",
+      "Bash(rtk proxy *)",
+      "Bash(/tmp/repoutil stat *)",
+      "Bash(/tmp/repoutil --help)",
+      "Bash(/tmp/repoutil branchstat *)",
+      "Bash(/tmp/repoutil-go *)",
+      "Bash(echo \"Exit: $?\")",
+      "Bash(go run *)",
+      "Bash(python3 -c ' *)",
+      "Bash(go vet *)",
+      "Bash(go version *)"
     ]
   }
 }

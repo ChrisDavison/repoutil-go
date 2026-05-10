@@ -19,7 +19,6 @@ var branchstatCmd = &cobra.Command{
 			return err
 		}
 		results := runParallel(repos, func(path string) (string, error) {
-			git.Fetch(path) // best-effort; errors surfaced via fetch indicators
 			info := git.BranchStat(path)
 			base := git.DefaultBranch(path)
 			merged, unmerged := git.BranchMergeStatus(path, base)
@@ -47,7 +46,7 @@ var branchstatCmd = &cobra.Command{
 			if hasBranches {
 				parts = append(parts, strings.Repeat("❌", len(unmerged))+strings.Repeat("✅", len(merged)))
 			}
-			return fmt.Sprintf("%s %s",
+			return fmt.Sprintf("%-30s %s",
 				output.Colorize(output.Purple, display),
 				strings.Join(parts, " "),
 			), nil
