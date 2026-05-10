@@ -118,6 +118,9 @@ type Item struct {
 }
 
 func PrintJSON(items []Item) {
+	if items == nil {
+		items = []Item{}
+	}
 	out := struct {
 		Items []Item `json:"items"`
 	}{Items: items}
