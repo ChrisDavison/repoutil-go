@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rtk find *)",
+      "Bash(rtk read *)",
+      "Bash(rtk git *)",
+      "Bash(git checkout *)",
+      "Bash(go mod *)",
+      "Bash(go get *)",
+      "Bash(rtk ls *)",
+      "Bash(rtk tree *)",
+      "Bash(go list *)",
+      "Bash([ -e \"/home/davison/code/repoutil/$f\" ])",
+      "Bash(rtk grep *)",
+      "Bash([ -d \"/home/davison/code/repoutil/$dir\" ])",
+      "Bash(rtk wc *)",
+      "Bash(git ls-tree *)",
+      "Bash(grep -E '\\\\.\\(rs|toml\\)$')",
+      "Bash(grep -E '\\\\.\\(rs|toml|go\\)$')",
+      "Bash(git -C /home/davison/code/repoutil diff --name-only 4fb2c3b..d617254)"
+    ]
+  }
+}
