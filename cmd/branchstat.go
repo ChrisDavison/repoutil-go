@@ -12,17 +12,24 @@ import (
 var branchstatCmd = &cobra.Command{
 	Use:     "branchstat",
 	Aliases: []string{"bs"},
-	Short:   "Show ahead/behind/modified/untracked summary per repo",
+	Short:   "Fetch, then show ahead/behind/modified/untracked and branch merge status per repo",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		repos, prefix, err := getRepos()
 		if err != nil {
 			return err
 		}
 		results := runParallel(repos, func(path string) (string, error) {
+			git.Fetch(path) // best-effort; errors surfaced via fetch indicators
 			info := git.BranchStat(path)
-			if info.Ahead == 0 && info.Behind == 0 && info.Modified == 0 && info.Untracked == 0 {
+			base := git.DefaultBranch(path)
+			merged, unmerged := git.BranchMergeStatus(path, base)
+
+			hasStatus := info.Ahead > 0 || info.Behind > 0 || info.Modified > 0 || info.Untracked > 0
+			hasBranches := len(merged) > 0 || len(unmerged) > 0
+			if !hasStatus && !hasBranches {
 				return "", nil
 			}
+
 			display := output.StripPrefix(path, prefix)
 			var parts []string
 			if info.Ahead > 0 {
@@ -36,6 +43,9 @@ var branchstatCmd = &cobra.Command{
 			}
 			if info.Untracked > 0 {
 				parts = append(parts, output.Colorize(output.Yellow, fmt.Sprintf("?%d", info.Untracked)))
+			}
+			if hasBranches {
+				parts = append(parts, strings.Repeat("❌", len(unmerged))+strings.Repeat("✅", len(merged)))
 			}
 			return fmt.Sprintf("%s %s",
 				output.Colorize(output.Purple, display),

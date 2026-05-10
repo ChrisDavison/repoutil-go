@@ -151,3 +151,34 @@ func IsRepo(dir string) bool {
 	_, err := run(dir, "rev-parse", "--git-dir")
 	return err == nil
 }
+
+// DefaultBranch returns "main" if it exists locally, otherwise "master".
+func DefaultBranch(dir string) string {
+	out, _ := run(dir, "branch", "--list", "main", "--format=%(refname:short)")
+	if strings.TrimSpace(out) == "main" {
+		return "main"
+	}
+	return "master"
+}
+
+// BranchMergeStatus returns local branches split into merged (ready to delete)
+// and unmerged relative to base, excluding the base branch itself.
+func BranchMergeStatus(dir, base string) (merged, unmerged []string) {
+	filter := func(out string) []string {
+		var result []string
+		for _, b := range strings.Split(out, "\n") {
+			b = strings.TrimSpace(b)
+			if b != "" && b != base {
+				result = append(result, b)
+			}
+		}
+		return result
+	}
+	if out, err := run(dir, "branch", "--merged", base, "--format=%(refname:short)"); err == nil && out != "" {
+		merged = filter(out)
+	}
+	if out, err := run(dir, "branch", "--no-merged", base, "--format=%(refname:short)"); err == nil && out != "" {
+		unmerged = filter(out)
+	}
+	return
+}
