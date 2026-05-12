@@ -60,7 +60,7 @@ Global flags on all commands:
 ## Architecture
 
 ```
-repoutil/
+repoutil-go/
 ├── main.go
 ├── cmd/
 │   ├── root.go       # cobra root command, global flags, group filter

@@ -1,4 +1,4 @@
-module github.com/chrisdavison/repoutil
+module github.com/chrisdavison/repoutil-go
 
 go 1.25.0
 

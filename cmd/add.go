@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/chrisdavison/repoutil/config"
-	"github.com/chrisdavison/repoutil/git"
+	"github.com/chrisdavison/repoutil-go/config"
+	"github.com/chrisdavison/repoutil-go/git"
 	"github.com/spf13/cobra"
 )
 

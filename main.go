@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/chrisdavison/repoutil/cmd"
+	"github.com/chrisdavison/repoutil-go/cmd"
 )
 
 func main() {

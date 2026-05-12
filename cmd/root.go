@@ -6,8 +6,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/chrisdavison/repoutil/config"
-	"github.com/chrisdavison/repoutil/output"
+	"github.com/chrisdavison/repoutil-go/config"
+	"github.com/chrisdavison/repoutil-go/output"
 	"github.com/spf13/cobra"
 )
 

@@ -43,9 +43,8 @@ func Branch(dir string) string {
 }
 
 // ShortHash returns the abbreviated commit hash.
-func ShortHash(dir string) string {
-	out, _ := run(dir, "rev-parse", "--short", "HEAD")
-	return out
+func ShortHash(dir string) (string, error) {
+	return run(dir, "rev-parse", "--short", "HEAD")
 }
 
 // ParseStatusLines parses null-separated `git status --porcelain=v1 -z` output.

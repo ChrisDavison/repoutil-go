@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/chrisdavison/repoutil/git"
-	"github.com/chrisdavison/repoutil/output"
+	"github.com/chrisdavison/repoutil-go/git"
+	"github.com/chrisdavison/repoutil-go/output"
 	"github.com/spf13/cobra"
 )
 
@@ -24,7 +24,10 @@ var statCmd = &cobra.Command{
 				return "", nil
 			}
 			branch := git.Branch(path)
-			hash := git.ShortHash(path)
+			hash, err := git.ShortHash(path)
+			if err != nil {
+				return "", err
+			}
 			display := output.StripPrefix(path, prefix)
 			header := fmt.Sprintf("%s %s %s",
 				output.Colorize(output.Purple, display),
