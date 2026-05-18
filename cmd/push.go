@@ -31,5 +31,5 @@ var pushCmd = &cobra.Command{
 }
 
 func init() {
-	rootCmd.AddCommand(pushCmd)
+	// rootCmd.AddCommand(pushCmd)
 }

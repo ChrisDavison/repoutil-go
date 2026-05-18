@@ -35,5 +35,5 @@ var branchesCmd = &cobra.Command{
 }
 
 func init() {
-	rootCmd.AddCommand(branchesCmd)
+	// rootCmd.AddCommand(branchesCmd)
 }
