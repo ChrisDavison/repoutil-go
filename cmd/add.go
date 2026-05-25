@@ -3,6 +3,7 @@ package cmd
 import (
 	"fmt"
 	"os"
+	"slices"
 
 	"github.com/chrisdavison/repoutil-go/config"
 	"github.com/chrisdavison/repoutil-go/git"
@@ -29,11 +30,9 @@ var addCmd = &cobra.Command{
 		if err != nil {
 			return err
 		}
-		for _, r := range repos {
-			if r == cwd {
-				fmt.Printf("%s is already tracked\n", cwd)
-				return nil
-			}
+		if slices.Contains(repos, cwd) {
+			fmt.Printf("%s is already tracked\n", cwd)
+			return nil
 		}
 		cfg.AddToDefault(cwd)
 		if err := config.Save(cfg); err != nil {
