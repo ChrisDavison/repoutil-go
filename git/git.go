@@ -167,16 +167,16 @@ func BranchMergeStatus(dir, base string) (merged, unmerged []string) {
 		var result []string
 		for _, b := range strings.Split(out, "\n") {
 			b = strings.TrimSpace(b)
-			if b != "" && b != base {
+			if b != "" && b != base && !strings.Contains(b, "HEAD detached") {
 				result = append(result, b)
 			}
 		}
 		return result
 	}
-	if out, err := run(dir, "branch", "--merged", base, "--format=%(refname:short)"); err == nil && out != "" {
+	if out, err := run(dir, "branch", "--merged", base, "--format=%(refname:short)", "--no-column"); err == nil && out != "" {
 		merged = filter(out)
 	}
-	if out, err := run(dir, "branch", "--no-merged", base, "--format=%(refname:short)"); err == nil && out != "" {
+	if out, err := run(dir, "branch", "--no-merged", base, "--format=%(refname:short)", "--no-column"); err == nil && out != "" {
 		unmerged = filter(out)
 	}
 	return
