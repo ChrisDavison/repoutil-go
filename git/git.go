@@ -167,7 +167,7 @@ func BranchMergeStatus(dir, base string) (merged, unmerged []string) {
 		var result []string
 		for _, b := range strings.Split(out, "\n") {
 			b = strings.TrimSpace(b)
-			if b != "" && b != base && !strings.Contains(b, "HEAD detached") {
+			if b != "" && b != base && !strings.Contains(b, "HEAD detached") && !strings.Contains(b, "no branch") {
 				result = append(result, b)
 			}
 		}
